@@ -84,7 +84,7 @@ presto:wildfly> select metric,n_value from data limit 10;
 
 ```
 presto:wildfly> select cast(avg(n_value) as bigint) / 1024 as heap_in_mb from data where metric ='radio-86rk.heap-memory-usage';
- _col0  
+ heap_in_mb  
 --------
  132085 
 (1 row)
