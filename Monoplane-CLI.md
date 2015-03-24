@@ -31,6 +31,7 @@ USE [<catalog>.]<schema>
 
 ## Basic Queries
 
+Chose the default monoplane catalog and schema:
 ```
 presto:default> use monoplane.wildfly;
 
