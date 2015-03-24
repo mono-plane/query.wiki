@@ -7,7 +7,7 @@ hbraun:~/server/target/wildfly-8.2.0.Final (master)$ ./bin/mono-cli.sh --server 
 presto:default> 
 ```
 
-## Inline Help
+## Getting Started
 
 ```
 presto:default> help
@@ -27,7 +27,7 @@ SHOW PARTITIONS FROM <table> [WHERE ...] [ORDER BY ...] [LIMIT n]
 USE [<catalog>.]<schema>
 ```
 
-An detailed explanation of the support commands and SQL syntax can be found on the [Prestodb Homepage](https://prestodb.io/docs/current/)
+> An detailed explanation of the support commands and SQL syntax can be found on the [Prestodb Homepage](https://prestodb.io/docs/current/)
 
 ## Basic Queries
 
