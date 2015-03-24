@@ -29,11 +29,25 @@ USE [<catalog>.]<schema>
 
 An detailed explanation of the support commands and SQL syntax can be found on the [Prestodb Homepage](https://prestodb.io/docs/current/)
 
-## Running example queries
+## Basic Queries
 
 ```
 presto:default> use monoplane.wildfly;
 
+```
+presto:wildfly> select distinct(metric) from data;
+              metric              
+----------------------------------
+ radio-86rk.thread-count          
+ radio-86rk.heap-memory-usage     
+ radio-86rk.non-heap-memory-usage 
+(3 rows)
+
+Query 20150324_145143_00020_m9jff, FINISHED, 1 node
+Splits: 259 total, 259 done (100.00%)
+0:01 [391 rows, 391B] [734 rows/s, 734B/s]
+
+```
 presto:wildfly> show columns from data;
      Column     |  Type   | Null | Partition Key | Comment 
 ----------------+---------+------+---------------+---------
@@ -75,4 +89,18 @@ presto:wildfly> select metric,n_value from data limit 10;
 Query 20150324_144935_00017_m9jff, FINISHED, 1 node
 Splits: 101 total, 101 done (100.00%)
 0:00 [323 rows, 323B] [740 rows/s, 740B/s]
+```
+
+## Advanced queries
+
+```
+presto:wildfly> select cast(avg(n_value) as bigint) / 1024 from data where metric ='radio-86rk.heap-memory-usage';
+ _col0  
+--------
+ 132085 
+(1 row)
+
+Query 20150324_145113_00019_m9jff, FINISHED, 1 node
+Splits: 258 total, 258 done (100.00%)
+0:00 [376 rows, 376B] [1.29K rows/s, 1.26KB/s]
 ```
